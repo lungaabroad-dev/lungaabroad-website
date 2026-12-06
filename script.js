@@ -1,4 +1,4 @@
-const whatsappNumber = "6281234567890"; // Ganti dengan nomor resmi
+const whatsappNumber = "6285842540779"; // Ganti dengan nomor resmi
 
 const contactForm = document.querySelector("#contact-form");
 
