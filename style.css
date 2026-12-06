@@ -612,6 +612,48 @@ body.disclaimer-open{overflow:hidden}
 @media(max-width:850px){.francophone-context-intro{grid-template-columns:1fr}.francophone-region-heading{align-items:flex-start;flex-direction:column;gap:10px}.francophone-region-heading>p{max-width:600px}}
 @media(max-width:600px){.francophone-history,.francophone-targets{padding:20px}.francophone-target-heading{flex-direction:column;gap:2px}.francophone-target-row>div{padding-right:5px}.francophone-target-row>div+div{padding-left:7px}.francophone-target-row strong{font-size:21px}.francophone-target-row span{font-size:9px}.francophone-region-heading{margin-top:42px}.francophone-photo-list{grid-template-columns:1fr}.francophone-place img{height:190px}}
 
+/* Riwayat ITA French-language proficiency 2025–2026. */
+.ita-history-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 88% 2%,#2e5c881f,transparent 32%),linear-gradient(150deg,#0b1d36,#102b4e);color:#fff}
+.ita-history-section:before{position:absolute;top:-210px;right:-130px;width:500px;height:500px;border:1px solid #ffffff12;border-radius:50%;content:"";box-shadow:0 0 0 45px #ffffff05,0 0 0 90px #ffffff03;pointer-events:none}
+.ita-history-section>.container{position:relative;z-index:1}
+.ita-history-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:28px}
+.ita-history-heading>div{max-width:770px}
+.ita-history-heading .eyebrow{color:#c2cede}
+.ita-history-heading h2{margin:0;font-size:clamp(34px,4.5vw,52px);line-height:1.1;letter-spacing:-2px}
+.ita-history-heading h2 span{color:#ff935f}
+.ita-history-heading>div>p:last-child{max-width:670px;margin:15px 0 0;color:#c2cede;font-size:14px;line-height:1.75}
+.ita-official-link{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:12px 15px;border:1px solid #ffffff30;border-radius:999px;color:#fff;font-size:11px;font-weight:800;text-decoration:none;transition:background .2s,border-color .2s}
+.ita-official-link:hover{border-color:#ff935f;background:#ffffff0b}
+.ita-official-link span{color:#ff935f}
+.ita-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.ita-summary-card{display:flex;min-height:140px;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid #ffffff1c;border-radius:16px;background:#ffffff09}
+.ita-summary-card>span{color:#c2cede;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.ita-summary-card>strong{margin:12px 0 4px;color:#ff935f;font-size:clamp(30px,4vw,42px);line-height:1;letter-spacing:-1.5px}
+.ita-summary-card>small{margin-top:auto;color:#d2dceb;font-size:11px;line-height:1.6}
+.ita-summary-note>strong{color:#fff;font-size:26px;letter-spacing:-.5px}
+.ita-years{display:grid;gap:10px}
+.ita-year{overflow:hidden;border:1px solid #ffffff23;border-radius:15px;background:#ffffff08}
+.ita-year summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 20px;cursor:pointer;list-style:none}
+.ita-year summary::-webkit-details-marker{display:none}
+.ita-year summary>span:first-child{color:#fff;font-size:21px;font-weight:850;letter-spacing:-.5px}
+.ita-year summary>span:nth-child(2){display:flex;align-items:center;gap:15px;color:#c2cede;font-size:11px;font-weight:700}
+.ita-year summary i{display:grid;width:28px;height:28px;place-items:center;border:1px solid #ffffff30;border-radius:50%;color:#ff935f;font-size:16px;font-style:normal;transition:transform .2s}
+.ita-year[open] summary i{transform:rotate(45deg)}
+.ita-year summary:focus-visible,.ita-table a:focus-visible,.ita-official-link:focus-visible,.ita-history-footnote a:focus-visible{outline:3px solid #ff935f;outline-offset:3px}
+.ita-table-scroll{overflow-x:auto;border-top:1px solid #ffffff1c;scrollbar-width:thin;scrollbar-color:#ff935f #ffffff12}
+.ita-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+.ita-table th,.ita-table td{padding:12px 20px;border-bottom:1px solid #ffffff12;white-space:nowrap}
+.ita-table th{color:#aebed2;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.ita-table td{color:#edf2f8}
+.ita-table tbody tr:last-child td{border-bottom:0}
+.ita-table td:nth-child(2),.ita-table td:nth-child(3){font-weight:800}
+.ita-table td:nth-child(3){color:#ff935f}
+.ita-table a{color:#fff;font-size:10px;font-weight:800;text-decoration:underline;text-decoration-color:#ff935f;text-underline-offset:3px}
+.ita-history-footnote{margin:16px 0 0;color:#b8c6d8;font-size:10px;line-height:1.7}
+.ita-history-footnote a{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:#ff935f;text-underline-offset:3px}
+@media(max-width:700px){.ita-history-heading{align-items:flex-start;flex-direction:column;gap:18px}.ita-summary-grid{grid-template-columns:1fr 1fr}.ita-summary-card{min-height:130px;padding:17px}.ita-summary-note{grid-column:1/-1;min-height:0}.ita-year summary{padding:15px}.ita-table th,.ita-table td{padding:11px 14px}}
+@media(max-width:420px){.ita-summary-grid{grid-template-columns:1fr}.ita-summary-note{grid-column:auto}.ita-summary-card{min-height:115px}.ita-year summary>span:first-child{font-size:19px}.ita-year summary>span:nth-child(2){gap:8px;font-size:9px}}
+
 /* Perbandingan kursus umum dan fokus pendampingan Lunga Abroad. */
 .lunga-comparison-section{background:#f5f8fc}
 .comparison-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 32px #1833530b;scrollbar-width:thin;scrollbar-color:#f47835 #e4eaf1}
