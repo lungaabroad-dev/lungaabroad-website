@@ -343,3 +343,37 @@ if (choiceTrack) {
 
   gate.querySelector("[data-disclaimer-accept]").focus();
 })();
+
+/* Riwayat ITA: grafik tumbuh, baris tabel muncul bertahap, dan angka ringkasan menghitung naik. */
+(function setupItaHistoryMotion() {
+  const section = document.querySelector("#riwayat-ita");
+  if (!section || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  section.querySelectorAll(".ita-table tbody").forEach(function (body) {
+    Array.from(body.rows).forEach(function (row, index) { row.style.setProperty("--row", index); });
+  });
+  section.classList.add("ita-motion");
+
+  const formatter = new Intl.NumberFormat("id-ID");
+  function countUp(element) {
+    const target = Number(element.dataset.itaCount);
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / 1200, 1);
+      element.textContent = formatter.format(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      section.classList.add("is-in");
+      section.querySelectorAll("[data-ita-count]").forEach(countUp);
+      observer.disconnect();
+    });
+  }, { threshold: 0.2 });
+  observer.observe(section);
+})();
