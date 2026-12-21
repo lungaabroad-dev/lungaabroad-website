@@ -75,7 +75,7 @@ const programCatalog = {
       duration: "1 bulan",
       detail: "Paket intensif satu bulan: 26 sesi × 2 jam, total sekitar 52 jam.",
       summary: "Program private preparation untuk peserta minimal B1 yang ingin berlatih ujian TCF/TEF Canada dan mempersiapkan langkah karier.",
-      facts: [["Durasi", "1 bulan"], ["Jumlah sesi", "26 sesi · Senin–Sabtu"], ["Durasi sesi", "2 jam · total 52 jam"], ["Biaya", "Rp8.000.000 · total program"]],
+      facts: [["Durasi", "1 bulan"], ["Jumlah sesi", "26 sesi · Senin–Sabtu"], ["Durasi sesi", "2 jam · total 52 jam"], ["Biaya", "Rp6.000.000 · total program", "Rp8.000.000 · total program"]],
       scheduleTitle: "Sesi berlangsung Senin sampai Sabtu.",
       scheduleDescription: "Waktu per sesi adalah dua jam. Jadwal rinci dibicarakan saat assessment awal.",
       schedule: [{ label: "Hari kelas", value: "Senin–Sabtu" }, { label: "Durasi", value: "2 jam per sesi" }, { label: "Assessment", value: "Dilakukan sebelum mulai program" }],
@@ -215,7 +215,8 @@ function renderProgramOverview(program, selectedPackage) {
         const originalAmount = Number(priceMatch[1].replace(/\./g, "")) + 1000000;
         const originalPrice = document.createElement("s");
         originalPrice.className = "program-fact-price-original";
-        originalPrice.textContent = `Rp${new Intl.NumberFormat("id-ID").format(originalAmount)}${priceMatch[2]}`;
+        // fact[2] berisi harga normal khusus; tanpa itu harga normal = harga promo + Rp1 jt.
+        originalPrice.textContent = fact[2] || `Rp${new Intl.NumberFormat("id-ID").format(originalAmount)}${priceMatch[2]}`;
         const promoLabel = document.createElement("small");
         promoLabel.className = "program-fact-price-label";
         promoLabel.textContent = "Harga promo";
