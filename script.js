@@ -382,16 +382,14 @@ if (choiceTrack) {
 (function setupFloatingWhatsapp() {
   const isEnglish = document.documentElement.lang === "en";
   const label = isEnglish ? "Let's talk with Lunga!" : "Ayo konsultasikan bersama Lunga!";
-  const message = isEnglish
-    ? "Hello Lunga Abroad, I would like to know more."
-    : "Halo Lunga Abroad, saya ingin konsultasi.";
+  // Klik menuju formulir di halaman ini; jika tidak ada, ke formulir di beranda.
+  const form = document.querySelector("#contact-form, #partnership-inquiry-form, #employer-inquiry-form");
+  const home = new URL("index.html", document.currentScript.src).href;
 
   const link = document.createElement("a");
   link.className = "wa-float";
-  link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", `${label} (WhatsApp)`);
+  link.href = form ? `#${form.id}` : `${home}#contact-form`;
+  link.setAttribute("aria-label", `${label} ${isEnglish ? "Go to the form" : "Buka formulir"}`);
   link.innerHTML = `
     <span class="wa-float-text">${label}</span>
     <span class="wa-float-photo" aria-hidden="true">

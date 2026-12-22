@@ -1033,4 +1033,5 @@ body.disclaimer-open{overflow:hidden}
 @media(max-width:600px){.wa-float{right:12px;bottom:14px;gap:6px}.wa-float-text{max-width:122px;padding:6px 10px;font-size:11px}.wa-float-photo{width:46px;height:46px}}
 /* Ruang ekstra agar tombol tidak menutupi baris terakhir footer di ponsel */
 @media(max-width:600px){body .site-footer.site-footer{padding-bottom:92px}}
+#contact-form,#partnership-inquiry-form,#employer-inquiry-form{scroll-margin-top:100px}
 @media print{.wa-float{display:none}}
