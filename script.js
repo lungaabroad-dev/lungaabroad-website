@@ -377,3 +377,41 @@ if (choiceTrack) {
   }, { threshold: 0.2 });
   observer.observe(section);
 })();
+
+/* Tombol WhatsApp mengambang: tampil di semua halaman dan tetap terlihat saat digulir. */
+(function setupFloatingWhatsapp() {
+  const isEnglish = document.documentElement.lang === "en";
+  const label = isEnglish ? "Let's talk with Lunga!" : "Ayo konsultasikan bersama Lunga!";
+  // Klik menuju formulir di halaman ini; jika tidak ada, ke formulir di beranda.
+  const form = document.querySelector("#contact-form, #partnership-inquiry-form, #employer-inquiry-form");
+  const home = new URL("index.html", document.currentScript.src).href;
+
+  const link = document.createElement("a");
+  link.className = "wa-float";
+  link.href = form ? `#${form.id}` : `${home}#contact-form`;
+  link.setAttribute("aria-label", `${label} ${isEnglish ? "Go to the form" : "Buka formulir"}`);
+  link.innerHTML = `
+    <span class="wa-float-text">${label}</span>
+    <span class="wa-float-photo" aria-hidden="true">
+      <svg class="wa-float-agent" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" fill="#eaf1fa"/>
+        <path d="M17 31c0-11 6-18 15-18s15 7 15 18v13H17z" fill="#2b1d18"/>
+        <path d="M9 64c1-11 9-16 23-16s22 5 23 16z" fill="#f47835"/>
+        <path d="M27 40h10v9c0 3-2.2 5-5 5s-5-2-5-5z" fill="#e0a57e"/>
+        <ellipse cx="32" cy="32" rx="10.5" ry="12.5" fill="#f2bf98"/>
+        <path d="M21 31c0-9 4-13 11-13s11 4 11 13c-4-1-8-4-10-8-2 4-7 7-12 8z" fill="#2b1d18"/>
+        <circle cx="28" cy="33" r="1.3" fill="#0b1d36"/><circle cx="36" cy="33" r="1.3" fill="#0b1d36"/>
+        <path d="M28 38c2 2.4 6 2.4 8 0" fill="none" stroke="#a6472f" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M18 32c0-11 5-17 14-17s14 6 14 17" fill="none" stroke="#0b1d36" stroke-width="2.6"/>
+        <rect x="15" y="30" width="6" height="10" rx="3" fill="#0b1d36"/><rect x="43" y="30" width="6" height="10" rx="3" fill="#0b1d36"/>
+        <path d="M46 39c0 4-4 6-9 6" fill="none" stroke="#0b1d36" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="36" cy="45" r="2" fill="#0b1d36"/>
+      </svg>
+      <svg class="wa-float-badge" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="12" fill="#1fa855"/>
+        <path d="M12 5.500a6.4 6.4 0 0 0-5.5 9.700l-.9 3.2 3.3-.9A6.4 6.4 0 1 0 12 5.500z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M9.7 8.800c-.5.3-.8.9-.6 1.7.5 2 2.3 3.9 4.4 4.5.8.2 1.5-.1 1.8-.7.1-.3.1-.6-.2-.8l-1.1-.6c-.3-.1-.5 0-.7.200l-.3.400c-1-.4-1.8-1.2-2.2-2.200l.4-.4c.2-.2.2-.4.1-.7l-.6-1.200c-.2-.3-.6-.4-1-.2z" fill="#fff"/>
+      </svg>
+    </span>`;
+  document.body.append(link);
+})();

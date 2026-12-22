@@ -1021,3 +1021,17 @@ body.disclaimer-open{overflow:hidden}
 .ita-motion.is-in .ita-bar-fill b,.ita-motion.is-in .ita-bar .ita-crs,.ita-motion.is-in .ita-bar small{opacity:1}
 .ita-motion.is-in .ita-table tbody tr{opacity:1;transform:none}
 @media(max-width:600px){.ita-chart{padding:18px 14px 12px}.ita-bars{gap:6px}}
+
+/* Tombol WhatsApp mengambang (di bawah menu dan popup disclaimer) */
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:8px;color:var(--navy);transition:transform .18s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:30px}
+.wa-float-text{max-width:142px;padding:8px 12px;border:1px solid var(--line);border-radius:14px 14px 4px 14px;background:#fff;box-shadow:0 8px 24px #18335326;font-size:12px;font-weight:700;line-height:1.3}
+.wa-float-photo{position:relative;width:54px;height:54px;flex:none;border-radius:50%;box-shadow:0 8px 24px #18335340}
+.wa-float-agent{display:block;width:100%;height:100%;border:2px solid #1fa855;border-radius:50%;background:#eaf1fa}
+.wa-float-badge{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border:2px solid #fff;border-radius:50%}
+@media(max-width:600px){.wa-float{right:12px;bottom:14px;gap:6px}.wa-float-text{max-width:122px;padding:6px 10px;font-size:11px}.wa-float-photo{width:46px;height:46px}}
+/* Ruang ekstra agar tombol tidak menutupi baris terakhir footer di ponsel */
+@media(max-width:600px){body .site-footer.site-footer{padding-bottom:92px}}
+#contact-form,#partnership-inquiry-form,#employer-inquiry-form{scroll-margin-top:100px}
+@media print{.wa-float{display:none}}
